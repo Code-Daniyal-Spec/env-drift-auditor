@@ -1,9 +1,11 @@
 # Remediation Plan: aws-sam-service
 
-Generated at: 2026-12-23T07:05:37.053Z
+Generated at: 2026-12-23T13:57:40.284Z
 Mode: deterministic-fallback
 
-> Headless Tirion fallback note: Failed to spawn tirion: spawn tirion ENOENT
+> Headless Tirion fallback note: tirion hit rate limit: tirion: session sess_9140691049bf566d
+tirion: failed after 2s · no tool calls · gemini-4-hydrogen · 2,361 input and 1 output tokens · $0.000591 · session sess_9140691049bf566d
+error: provider request failed: Google rejected request (RESOURC
 
 ## Summary
 

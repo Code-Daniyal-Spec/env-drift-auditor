@@ -1,9 +1,11 @@
 # Remediation Plan: node-worker
 
-Generated at: 2026-12-23T07:06:03.620Z
+Generated at: 2026-12-23T13:57:46.847Z
 Mode: deterministic-fallback
 
-> Headless Tirion fallback note: Failed to spawn tirion: spawn tirion ENOENT
+> Headless Tirion fallback note: tirion hit rate limit: tirion: session sess_1a3cdd8b95a004ea
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: failed after 5s · no tool calls · gemini-4-hydrogen · 2,350 input and 1 output tokens · $0.000588 · sessio
 
 ## Summary
 

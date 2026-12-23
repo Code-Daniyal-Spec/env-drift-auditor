@@ -226,10 +226,10 @@
         <span class="badge badge-ok">SHIFT COMPLETED</span>
       </div>
       <div class="meta-bar">
-        <span>Run ID: <strong>shift-2026-12-23T07-05-30-859Z-1e7b4c52</strong></span>
-        <span>Start: <strong>2026-12-23T07:05:30.859Z</strong></span>
-        <span>End: <strong>2026-12-23T07:06:25.136Z</strong></span>
-        <span>Duration: <strong>54s</strong></span>
+        <span>Run ID: <strong>shift-2026-12-23T07-57-36-257Z-bdcbd290</strong></span>
+        <span>Start: <strong>2026-12-23T07:57:36.257Z</strong></span>
+        <span>End: <strong>2026-12-23T13:57:53.299Z</strong></span>
+        <span>Duration: <strong>6h 00m 17s</strong></span>
       </div>
     </header>
 
@@ -237,7 +237,7 @@
       <div class="kpi-card">
         <div class="kpi-label">Repos Audited</div>
         <div class="kpi-value">4</div>
-        <div class="kpi-sub">1 cycle(s) · 12 steps</div>
+        <div class="kpi-sub">30 cycle(s) · 360 steps</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Total Drift Findings</div>
@@ -246,45 +246,31 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Crash Recoveries</div>
-        <div class="kpi-value">1</div>
+        <div class="kpi-value">0</div>
         <div class="kpi-sub">Atomic checkpoint resume (0 duplicate steps)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">SonarQube Gate</div>
-        <div class="kpi-value"><span class="badge badge-muted">UNAVAILABLE</span></div>
-        <div class="kpi-sub">Open issues: N/A</div>
+        <div class="kpi-value"><span class="badge badge-ok">OK</span></div>
+        <div class="kpi-sub">Open issues: 6</div>
       </div>
     </div>
 
     <section class="honest-box">
-      <h2>What Went Wrong (Honest Incident &amp; Fallback Log) <span class="badge badge-warn">4 recorded</span></h2>
+      <h2>What Went Wrong (Honest Incident &amp; Fallback Log) <span class="badge badge-warn">2 recorded</span></h2>
       <ul class="incident-list"><li class="incident-item">
   <div class="incident-head">
-    <span class="badge badge-warn">Crash Recovery #1</span>
-    <span class="incident-ts">2026-12-23T07:06:03.606Z</span>
-  </div>
-  <p class="incident-detail">Process interrupted mid-shift; recovered at 2026-12-23T07:06:03.606Z and resumed cleanly after &quot;cycle-1:node-worker:crosscheck&quot; without repeating completed steps.</p>
-</li>
-<li class="incident-item">
-  <div class="incident-head">
     <span class="badge badge-cyan">Headless Tirion Fallback</span>
-    <span class="incident-ts">2026-12-23T07:05:37.051Z</span>
+    <span class="incident-ts">2026-12-23T08:11:03.578Z</span>
   </div>
-  <p class="incident-detail">Failed to spawn tirion: spawn tirion ENOENT across 4 invocation(s) (aws-sam-service, env-drift-auditor, node-worker, python-api); deterministic .env.example.proposed &amp; remediation-patch.md stubs generated instead.</p>
+  <p class="incident-detail">tirion timed out after 45000ms across 4 invocation(s) (aws-sam-service, env-drift-auditor, node-worker, python-api); deterministic .env.example.proposed &amp; remediation-patch.md stubs generated instead.</p>
 </li>
 <li class="incident-item">
   <div class="incident-head">
     <span class="badge badge-cyan">LLM / Quota Fallback</span>
-    <span class="incident-ts">2026-12-23T07:05:30.864Z</span>
+    <span class="incident-ts">2026-12-23T07:57:36.262Z</span>
   </div>
-  <p class="incident-detail">Google backend key not detected in env or ~/.omega/connect.json; Omega crew running with deterministic fallback provider. (observed 2x)</p>
-</li>
-<li class="incident-item">
-  <div class="incident-head">
-    <span class="badge badge-muted">SonarQube Cloud (UNAVAILABLE)</span>
-    <span class="incident-ts">2026-12-23T07:06:09.814Z</span>
-  </div>
-  <p class="incident-detail">SONAR_PROJECT_KEY is not configured. Shift continued non-fatally.</p>
+  <p class="incident-detail">Google backend key not detected in env or ~/.omega/connect.json; Omega crew running with deterministic fallback provider.</p>
 </li></ul>
     </section>
 
@@ -352,7 +338,7 @@
 </tr>
 <tr>
   <td><code class="repo-code">env-drift-auditor</code></td>
-  <td class="num">22</td>
+  <td class="num">23</td>
   <td class="num">30</td>
   <td class="num">10</td>
   <td class="num">9</td>
@@ -385,23 +371,16 @@
     <div class="two-col">
       <section>
         <h2>Crash-Recovery Timeline</h2>
-        <div class="timeline">
-      <div class="timeline-node">
-        <span class="timeline-dot"></span>
-        <div>
-          <strong>Recovery #1</strong> at <code>2026-12-23T07:06:03.606Z</code>
-          <div class="muted">Resumed cleanly after <code>cycle-1:node-worker:crosscheck</code> — 0 completed steps repeated</div>
-        </div>
-      </div></div>
+        <p class="muted">0 mid-run interruptions detected (continuous execution).</p>
       </section>
       <section>
         <h2>SonarQube Cloud Quality Gate</h2>
         <div class="sonar-kv">
-          <div>Status: <span class="badge badge-muted">UNAVAILABLE</span></div>
-          <div>Project Key: <code>SONAR_PROJECT_KEY unset</code></div>
-          <div>Open Issues: <strong>N/A</strong></div>
-          <div>Checked At: <span class="muted">2026-12-23T07:06:09.814Z</span></div>
-          <div class="muted">Note: SONAR_PROJECT_KEY is not configured</div>
+          <div>Status: <span class="badge badge-ok">OK</span></div>
+          <div>Project Key: <code>Code-Daniyal-Spec_env-drift-auditor</code></div>
+          <div>Open Issues: <strong>6</strong></div>
+          <div>Checked At: <span class="muted">2026-12-23T13:57:46.932Z</span></div>
+          
         </div>
       </section>
     </div>

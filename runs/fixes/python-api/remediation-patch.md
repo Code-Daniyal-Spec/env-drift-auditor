@@ -1,9 +1,11 @@
 # Remediation Plan: python-api
 
-Generated at: 2026-12-23T07:06:12.849Z
+Generated at: 2026-12-23T13:57:50.441Z
 Mode: deterministic-fallback
 
-> Headless Tirion fallback note: Failed to spawn tirion: spawn tirion ENOENT
+> Headless Tirion fallback note: tirion hit rate limit: tirion: session sess_60d7bb9d8d948913
+tirion: failed after 2s · no tool calls · gemini-4-hydrogen · 2,399 input and 1 output tokens · $0.000600 · session sess_60d7bb9d8d948913
+error: provider request failed: Google rejected request (RESOURC
 
 ## Summary
 

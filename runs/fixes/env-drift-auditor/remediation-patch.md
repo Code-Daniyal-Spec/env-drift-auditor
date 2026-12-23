@@ -1,9 +1,11 @@
 # Remediation Plan: env-drift-auditor
 
-Generated at: 2026-12-23T07:06:22.066Z
+Generated at: 2026-12-23T13:57:53.205Z
 Mode: deterministic-fallback
 
-> Headless Tirion fallback note: Failed to spawn tirion: spawn tirion ENOENT
+> Headless Tirion fallback note: tirion hit rate limit: tirion: session sess_f00a388f6fc5adf8
+tirion: failed after 1s · no tool calls · gemini-4-hydrogen · 4,264 input and 1 output tokens · $0.000609 · session sess_f00a388f6fc5adf8
+error: provider request failed: Google rejected request (RESOURC
 
 ## Summary
 
