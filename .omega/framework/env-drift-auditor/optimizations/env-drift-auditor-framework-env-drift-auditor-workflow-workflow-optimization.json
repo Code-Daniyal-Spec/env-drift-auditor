@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/env-drift-auditor.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/env-drift-auditor.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "env-drift-auditor-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "env-drift-auditor-framework",
+            "role": "baseline",
+            "workflowId": "env-drift-auditor-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/env-drift-auditor-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "env-drift-auditor-framework-env-drift-auditor-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "env-drift-auditor-framework",
+        "optimizer": "workflow",
+        "workflowId": "env-drift-auditor-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/env-drift-auditor-framework-env-drift-auditor-workflow-workflow-eval.json"
+  ]
+}

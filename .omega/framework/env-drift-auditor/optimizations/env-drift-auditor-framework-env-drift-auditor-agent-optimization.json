@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "env-drift-auditor-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "env-drift-auditor",
+            "bundleId": "env-drift-auditor-framework",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/env-drift-auditor.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/env-drift-auditor-framework-env-drift-auditor-agent-eval.json"
+  ],
+  "id": "env-drift-auditor-framework-env-drift-auditor-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "env-drift-auditor",
+        "bundleId": "env-drift-auditor-framework",
+        "optimizer": "agent"
+      }
+    }
+  }
+}
