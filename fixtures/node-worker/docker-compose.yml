@@ -1,0 +1,8 @@
+services:
+  worker:
+    build: .
+    environment:
+      QUEUE_BROKER_URL: ${QUEUE_BROKER_URL}
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-4}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      LOG_LEVEL: ${LOG_LEVEL:-info}

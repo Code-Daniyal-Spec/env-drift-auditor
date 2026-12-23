@@ -1,0 +1,72 @@
+[2026-12-23T07:05:30.860Z] [INFO] ==================================================================
+[2026-12-23T07:05:30.861Z] [INFO] NIGHT SHIFT START | runId=shift-2026-12-23T07-05-30-859Z-1e7b4c52 | mode=DEMO (single cycle, 3s pause between steps)
+[2026-12-23T07:05:30.861Z] [INFO] CHECKPOINT RESET: Cleared previous checkpoint and started fresh shift.
+[2026-12-23T07:05:30.863Z] [INFO] Audit targets (4): aws-sam-service, node-worker, python-api, env-drift-auditor
+[2026-12-23T07:05:30.864Z] [INFO] Google backend key not detected in env or ~/.omega/connect.json; Omega crew running with deterministic fallback provider.
+[2026-12-23T07:05:30.868Z] [INFO] --- CYCLE 1 START (targets=4) ---
+[2026-12-23T07:05:30.869Z] [INFO] HANDOFF -> [Scanner Agent] starting cycle-1:aws-sam-service:scan on /Users/daniyaljavedkhan/env-drift-auditor/fixtures/aws-sam-service
+[2026-12-23T07:05:30.949Z] [INFO] CHECKPOINT SAVED: cycle-1:aws-sam-service:scan | Scanner Agent: Scanned 3 files in aws-sam-service, discovered 8 env references across 7 unique keys.
+[2026-12-23T07:05:30.949Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:05:33.953Z] [INFO] HANDOFF -> [Cross-Check Agent] starting cycle-1:aws-sam-service:crosscheck for aws-sam-service
+[2026-12-23T07:05:33.955Z] [INFO] SonarQube Cloud check unavailable (SONAR_PROJECT_KEY is not configured)
+[2026-12-23T07:05:34.016Z] [INFO] CHECKPOINT SAVED: cycle-1:aws-sam-service:crosscheck | Cross-Check Agent: Cross-check for aws-sam-service: total=8 (high=4, medium=1, low=3; undocumented=3, orphaned=3, risky-fallback=2); SonarQube Cloud=UNAVAILABLE (openIssues=n/a).
+[2026-12-23T07:05:34.016Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:05:37.019Z] [INFO] HANDOFF -> [Fixer / Reporter Agent] starting cycle-1:aws-sam-service:fix for aws-sam-service
+[2026-12-23T07:05:37.038Z] [INFO] Invoking headless Tirion worker (tirion) for aws-sam-service (5 high/medium findings, timeout 45000ms)
+[2026-12-23T07:05:37.051Z] [INFO] Headless Tirion unavailable for aws-sam-service: Failed to spawn tirion: spawn tirion ENOENT. Falling back to deterministic remediation stub.
+[2026-12-23T07:05:37.053Z] [INFO] Deterministic fallback artifacts written for aws-sam-service: /Users/daniyaljavedkhan/env-drift-auditor/runs/fixes/aws-sam-service/.env.example.proposed & /Users/daniyaljavedkhan/env-drift-auditor/runs/fixes/aws-sam-service/remediation-patch.md
+[2026-12-23T07:05:37.138Z] [INFO] CHECKPOINT SAVED: cycle-1:aws-sam-service:fix | Fixer / Reporter Agent: Reporter verdict for aws-sam-service: total=8 (high=4, medium=1, low=3; undocumented=3, orphaned=3, risky-fallback=2), sonar=UNAVAILABLE, fixerMode=deterministic-fallback, fixApplied=true.
+[2026-12-23T07:05:37.138Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:05:40.141Z] [INFO] HANDOFF -> [Scanner Agent] starting cycle-1:node-worker:scan on /Users/daniyaljavedkhan/env-drift-auditor/fixtures/node-worker
+[2026-12-23T07:05:40.162Z] [INFO] CHECKPOINT SAVED: cycle-1:node-worker:scan | Scanner Agent: Scanned 3 files in node-worker, discovered 11 env references across 7 unique keys.
+[2026-12-23T07:05:40.162Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:05:43.163Z] [INFO] HANDOFF -> [Cross-Check Agent] starting cycle-1:node-worker:crosscheck for node-worker
+[2026-12-23T07:05:43.165Z] [INFO] SonarQube Cloud check unavailable (SONAR_PROJECT_KEY is not configured)
+[2026-12-23T07:05:43.184Z] [INFO] CHECKPOINT SAVED: cycle-1:node-worker:crosscheck | Cross-Check Agent: Cross-check for node-worker: total=8 (high=5, medium=1, low=2; undocumented=3, orphaned=3, risky-fallback=2); SonarQube Cloud=UNAVAILABLE (openIssues=n/a).
+[2026-12-23T07:05:43.184Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:06:03.607Z] [INFO] ==================================================================
+[2026-12-23T07:06:03.607Z] [INFO] NIGHT SHIFT START | runId=shift-2026-12-23T07-05-30-859Z-1e7b4c52 | mode=DEMO (single cycle, 3s pause between steps)
+[2026-12-23T07:06:03.607Z] [WARN] CRASH RECOVERY #1 DETECTED | runId=shift-2026-12-23T07-05-30-859Z-1e7b4c52 | resumedFrom=cycle-1:node-worker:crosscheck | completedSteps=5 (skipping all already-completed steps)
+[2026-12-23T07:06:03.609Z] [INFO] Audit targets (4): aws-sam-service, node-worker, python-api, env-drift-auditor
+[2026-12-23T07:06:03.610Z] [INFO] Google backend key not detected in env or ~/.omega/connect.json; Omega crew running with deterministic fallback provider.
+[2026-12-23T07:06:03.614Z] [INFO] --- CYCLE 1 START (targets=4) ---
+[2026-12-23T07:06:03.614Z] [INFO] SKIP [completed in checkpoint] cycle-1:aws-sam-service:scan (3 files, 8 refs)
+[2026-12-23T07:06:03.614Z] [INFO] SKIP [completed in checkpoint] cycle-1:aws-sam-service:crosscheck (total=8 (high=4, medium=1, low=3; undocumented=3, orphaned=3, risky-fallback=2), sonar=UNAVAILABLE)
+[2026-12-23T07:06:03.614Z] [INFO] SKIP [completed in checkpoint] cycle-1:aws-sam-service:fix (fixApplied=true)
+[2026-12-23T07:06:03.614Z] [INFO] SKIP [completed in checkpoint] cycle-1:node-worker:scan (3 files, 11 refs)
+[2026-12-23T07:06:03.614Z] [INFO] SKIP [completed in checkpoint] cycle-1:node-worker:crosscheck (total=8 (high=5, medium=1, low=2; undocumented=3, orphaned=3, risky-fallback=2), sonar=UNAVAILABLE)
+[2026-12-23T07:06:03.614Z] [INFO] HANDOFF -> [Fixer / Reporter Agent] starting cycle-1:node-worker:fix for node-worker
+[2026-12-23T07:06:03.616Z] [INFO] Invoking headless Tirion worker (tirion) for node-worker (6 high/medium findings, timeout 45000ms)
+[2026-12-23T07:06:03.618Z] [INFO] Headless Tirion unavailable for node-worker: Failed to spawn tirion: spawn tirion ENOENT. Falling back to deterministic remediation stub.
+[2026-12-23T07:06:03.620Z] [INFO] Deterministic fallback artifacts written for node-worker: /Users/daniyaljavedkhan/env-drift-auditor/runs/fixes/node-worker/.env.example.proposed & /Users/daniyaljavedkhan/env-drift-auditor/runs/fixes/node-worker/remediation-patch.md
+[2026-12-23T07:06:03.784Z] [INFO] CHECKPOINT SAVED: cycle-1:node-worker:fix | Fixer / Reporter Agent: Reporter verdict for node-worker: total=8 (high=5, medium=1, low=2; undocumented=3, orphaned=3, risky-fallback=2), sonar=UNAVAILABLE, fixerMode=deterministic-fallback, fixApplied=true.
+[2026-12-23T07:06:03.784Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:06:06.787Z] [INFO] HANDOFF -> [Scanner Agent] starting cycle-1:python-api:scan on /Users/daniyaljavedkhan/env-drift-auditor/fixtures/python-api
+[2026-12-23T07:06:06.809Z] [INFO] CHECKPOINT SAVED: cycle-1:python-api:scan | Scanner Agent: Scanned 3 files in python-api, discovered 11 env references across 7 unique keys.
+[2026-12-23T07:06:06.809Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:06:09.812Z] [INFO] HANDOFF -> [Cross-Check Agent] starting cycle-1:python-api:crosscheck for python-api
+[2026-12-23T07:06:09.814Z] [INFO] SonarQube Cloud check unavailable (SONAR_PROJECT_KEY is not configured)
+[2026-12-23T07:06:09.837Z] [INFO] CHECKPOINT SAVED: cycle-1:python-api:crosscheck | Cross-Check Agent: Cross-check for python-api: total=10 (high=5, medium=3, low=2; undocumented=3, orphaned=3, risky-fallback=4); SonarQube Cloud=UNAVAILABLE (openIssues=n/a).
+[2026-12-23T07:06:09.837Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:06:12.840Z] [INFO] HANDOFF -> [Fixer / Reporter Agent] starting cycle-1:python-api:fix for python-api
+[2026-12-23T07:06:12.842Z] [INFO] Invoking headless Tirion worker (tirion) for python-api (8 high/medium findings, timeout 45000ms)
+[2026-12-23T07:06:12.847Z] [INFO] Headless Tirion unavailable for python-api: Failed to spawn tirion: spawn tirion ENOENT. Falling back to deterministic remediation stub.
+[2026-12-23T07:06:12.850Z] [INFO] Deterministic fallback artifacts written for python-api: /Users/daniyaljavedkhan/env-drift-auditor/runs/fixes/python-api/.env.example.proposed & /Users/daniyaljavedkhan/env-drift-auditor/runs/fixes/python-api/remediation-patch.md
+[2026-12-23T07:06:12.983Z] [INFO] CHECKPOINT SAVED: cycle-1:python-api:fix | Fixer / Reporter Agent: Reporter verdict for python-api: total=10 (high=5, medium=3, low=2; undocumented=3, orphaned=3, risky-fallback=4), sonar=UNAVAILABLE, fixerMode=deterministic-fallback, fixApplied=true.
+[2026-12-23T07:06:12.983Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:06:15.985Z] [INFO] HANDOFF -> [Scanner Agent] starting cycle-1:env-drift-auditor:scan on /Users/daniyaljavedkhan/env-drift-auditor
+[2026-12-23T07:06:16.018Z] [INFO] CHECKPOINT SAVED: cycle-1:env-drift-auditor:scan | Scanner Agent: Scanned 22 files in env-drift-auditor, discovered 43 env references across 31 unique keys.
+[2026-12-23T07:06:16.018Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:06:19.022Z] [INFO] HANDOFF -> [Cross-Check Agent] starting cycle-1:env-drift-auditor:crosscheck for env-drift-auditor
+[2026-12-23T07:06:19.025Z] [INFO] SonarQube Cloud check unavailable (SONAR_PROJECT_KEY is not configured)
+[2026-12-23T07:06:19.055Z] [INFO] CHECKPOINT SAVED: cycle-1:env-drift-auditor:crosscheck | Cross-Check Agent: Cross-check for env-drift-auditor: total=49 (high=26, medium=14, low=9; undocumented=30, orphaned=10, risky-fallback=9); SonarQube Cloud=UNAVAILABLE (openIssues=n/a).
+[2026-12-23T07:06:19.056Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:06:22.057Z] [INFO] HANDOFF -> [Fixer / Reporter Agent] starting cycle-1:env-drift-auditor:fix for env-drift-auditor
+[2026-12-23T07:06:22.059Z] [INFO] Invoking headless Tirion worker (tirion) for env-drift-auditor (40 high/medium findings, timeout 45000ms)
+[2026-12-23T07:06:22.065Z] [INFO] Headless Tirion unavailable for env-drift-auditor: Failed to spawn tirion: spawn tirion ENOENT. Falling back to deterministic remediation stub.
+[2026-12-23T07:06:22.067Z] [INFO] Deterministic fallback artifacts written for env-drift-auditor: /Users/daniyaljavedkhan/env-drift-auditor/runs/fixes/env-drift-auditor/.env.example.proposed & /Users/daniyaljavedkhan/env-drift-auditor/runs/fixes/env-drift-auditor/remediation-patch.md
+[2026-12-23T07:06:22.133Z] [INFO] CHECKPOINT SAVED: cycle-1:env-drift-auditor:fix | Fixer / Reporter Agent: Reporter verdict for env-drift-auditor: total=49 (high=26, medium=14, low=9; undocumented=30, orphaned=10, risky-fallback=9), sonar=UNAVAILABLE, fixerMode=deterministic-fallback, fixApplied=true.
+[2026-12-23T07:06:22.133Z] [INFO] DEMO PAUSE: waiting 3s before next step...
+[2026-12-23T07:06:25.134Z] [INFO] --- CYCLE 1 COMPLETE | completedSteps=12 | recordedAudits=4 | cumulativeFindings=75 ---
+[2026-12-23T07:06:25.138Z] [INFO] NIGHT SHIFT COMPLETE | runId=shift-2026-12-23T07-05-30-859Z-1e7b4c52 | cycles=1 | completedSteps=12 | crashRecoveries=1
+[2026-12-23T07:06:25.138Z] [INFO] ==================================================================

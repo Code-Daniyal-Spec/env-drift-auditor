@@ -1,0 +1,1713 @@
+{
+  "runId": "shift-2026-12-23T07-05-30-859Z-1e7b4c52",
+  "startedAt": "2026-12-23T07:05:30.859Z",
+  "lastUpdatedAt": "2026-12-23T07:06:25.136Z",
+  "status": "completed",
+  "completedSteps": [
+    "cycle-1:aws-sam-service:scan",
+    "cycle-1:aws-sam-service:crosscheck",
+    "cycle-1:aws-sam-service:fix",
+    "cycle-1:node-worker:scan",
+    "cycle-1:node-worker:crosscheck",
+    "cycle-1:node-worker:fix",
+    "cycle-1:python-api:scan",
+    "cycle-1:python-api:crosscheck",
+    "cycle-1:python-api:fix",
+    "cycle-1:env-drift-auditor:scan",
+    "cycle-1:env-drift-auditor:crosscheck",
+    "cycle-1:env-drift-auditor:fix"
+  ],
+  "currentCycle": 1,
+  "crashRecoveries": [
+    {
+      "detectedAt": "2026-12-23T07:06:03.606Z",
+      "resumedFrom": "cycle-1:node-worker:crosscheck"
+    }
+  ],
+  "results": [
+    {
+      "repoName": "aws-sam-service",
+      "scannedFiles": [
+        "src/billing.py",
+        "src/handler.ts",
+        "template.yaml"
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "AUDIT_SIGNING_KEY",
+          "details": "Referenced at src/handler.ts:10, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "INTERNAL_API_TOKEN",
+          "details": "Hardcoded fallback default detected at src/handler.ts:9 via process.env.dot (redacted length 15)."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "TAX_PROVIDER_KEY",
+          "details": "Hardcoded fallback default detected at src/billing.py:6 via os.getenv (redacted length 12)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "TAX_PROVIDER_KEY",
+          "details": "Referenced at src/billing.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "orphaned",
+          "varName": "LEGACY_STRIPE_KEY",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "DEPRECATED_INVOICE_BUCKET",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "undocumented",
+          "varName": "INTERNAL_API_TOKEN",
+          "details": "Referenced at src/handler.ts:9, template.yaml:21 and listed in template.yaml, but missing from .env.example."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OLD_SNS_TOPIC_ARN",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        }
+      ],
+      "sonarStatus": "UNAVAILABLE",
+      "sonarReport": {
+        "status": "UNAVAILABLE",
+        "openIssues": null,
+        "projectKey": null,
+        "checkedAt": "2026-12-23T07:05:33.955Z",
+        "reason": "SONAR_PROJECT_KEY is not configured"
+      },
+      "fixApplied": true,
+      "fixArtifacts": [
+        "runs/fixes/aws-sam-service/.env.example.proposed",
+        "runs/fixes/aws-sam-service/remediation-patch.md"
+      ],
+      "agentSummary": "Reporter verdict for aws-sam-service: total=8 (high=4, medium=1, low=3; undocumented=3, orphaned=3, risky-fallback=2), sonar=UNAVAILABLE, fixerMode=deterministic-fallback, fixApplied=true.",
+      "timestamp": "2026-12-23T07:05:37.062Z"
+    },
+    {
+      "repoName": "node-worker",
+      "scannedFiles": [
+        "docker-compose.yml",
+        "src/index.ts",
+        "src/queue.ts"
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "SLACK_ALERT_WEBHOOK",
+          "details": "Referenced at src/index.ts:14, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "VITE_METRICS_TOKEN",
+          "details": "Hardcoded fallback default detected at src/index.ts:13 via import.meta.env (redacted length 17)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "VITE_METRICS_TOKEN",
+          "details": "Referenced at src/index.ts:13, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "WORKER_API_KEY",
+          "details": "Hardcoded fallback default detected at src/index.ts:11 via process.env.bracket (redacted length 17)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "WORKER_API_KEY",
+          "details": "Referenced at src/index.ts:11, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "orphaned",
+          "varName": "OLD_SIGNING_TOKEN",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "LEGACY_BATCH_SIZE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "LEGACY_SQS_ENDPOINT",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        }
+      ],
+      "sonarStatus": "UNAVAILABLE",
+      "sonarReport": {
+        "status": "UNAVAILABLE",
+        "openIssues": null,
+        "projectKey": null,
+        "checkedAt": "2026-12-23T07:05:43.165Z",
+        "reason": "SONAR_PROJECT_KEY is not configured"
+      },
+      "fixApplied": true,
+      "fixArtifacts": [
+        "runs/fixes/node-worker/.env.example.proposed",
+        "runs/fixes/node-worker/remediation-patch.md"
+      ],
+      "agentSummary": "Reporter verdict for node-worker: total=8 (high=5, medium=1, low=2; undocumented=3, orphaned=3, risky-fallback=2), sonar=UNAVAILABLE, fixerMode=deterministic-fallback, fixApplied=true.",
+      "timestamp": "2026-12-23T07:06:03.701Z"
+    },
+    {
+      "repoName": "python-api",
+      "scannedFiles": [
+        "app.py",
+        "db.py",
+        "docker-compose.yml"
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "DB_PASS",
+          "details": "Hardcoded fallback default detected at db.py:6 via os.getenv (redacted length 8)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "DB_PASS",
+          "details": "Referenced at db.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "JWT_SECRET",
+          "details": "Hardcoded fallback default detected at app.py:6 via os.getenv (redacted length 14)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "JWT_SECRET",
+          "details": "Referenced at app.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "STRIPE_WEBHOOK_SECRET",
+          "details": "Referenced at app.py:7, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "orphaned",
+          "varName": "OLD_WEBHOOK_SECRET",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "REDIS_HOST",
+          "details": "Hardcoded fallback default detected at app.py:8 via os.environ.get (redacted length 9)."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "REDIS_HOST",
+          "details": "Hardcoded fallback default detected at docker-compose.yml:9 via yaml-interpolation (redacted length 9)."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "DEPRECATED_CACHE_TTL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "LEGACY_REDIS_URL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        }
+      ],
+      "sonarStatus": "UNAVAILABLE",
+      "sonarReport": {
+        "status": "UNAVAILABLE",
+        "openIssues": null,
+        "projectKey": null,
+        "checkedAt": "2026-12-23T07:06:09.814Z",
+        "reason": "SONAR_PROJECT_KEY is not configured"
+      },
+      "fixApplied": true,
+      "fixArtifacts": [
+        "runs/fixes/python-api/.env.example.proposed",
+        "runs/fixes/python-api/remediation-patch.md"
+      ],
+      "agentSummary": "Reporter verdict for python-api: total=10 (high=5, medium=3, low=2; undocumented=3, orphaned=3, risky-fallback=4), sonar=UNAVAILABLE, fixerMode=deterministic-fallback, fixApplied=true.",
+      "timestamp": "2026-12-23T07:06:12.886Z"
+    },
+    {
+      "repoName": "env-drift-auditor",
+      "scannedFiles": [
+        "fixtures/aws-sam-service/src/billing.py",
+        "fixtures/aws-sam-service/src/handler.ts",
+        "fixtures/aws-sam-service/template.yaml",
+        "fixtures/node-worker/docker-compose.yml",
+        "fixtures/node-worker/src/index.ts",
+        "fixtures/node-worker/src/queue.ts",
+        "fixtures/python-api/app.py",
+        "fixtures/python-api/db.py",
+        "fixtures/python-api/docker-compose.yml",
+        "quickstart.ts",
+        "scripts/check-scaffold.ts",
+        "skills.ts",
+        "src/checkpoint.ts",
+        "src/crew.ts",
+        "src/crosscheck.ts",
+        "src/night-shift.ts",
+        "src/scan-fixtures.ts",
+        "src/scanner.ts",
+        "src/sonar-check.ts",
+        "src/tirion-worker.ts",
+        "src/types.ts",
+        "tools.ts"
+      ],
+      "findings": [
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "AUDIT_SIGNING_KEY",
+          "details": "Referenced at fixtures/aws-sam-service/src/handler.ts:10, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "BILLING_QUEUE_URL",
+          "details": "Referenced at fixtures/aws-sam-service/src/billing.py:5, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "bracket",
+          "details": "Referenced at src/scanner.ts:133, src/types.ts:3, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "DATABASE_URL",
+          "details": "Referenced at fixtures/python-api/db.py:5, fixtures/python-api/docker-compose.yml:8, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "DB_PASS",
+          "details": "Hardcoded fallback default detected at fixtures/python-api/db.py:6 via os.getenv (redacted length 8)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "DB_PASS",
+          "details": "Referenced at fixtures/python-api/db.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "dot",
+          "details": "Referenced at src/scanner.ts:126, src/types.ts:2, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "GEMINI_API_KEY",
+          "details": "Referenced at src/crew.ts:116, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "GOOGLE_API_KEY",
+          "details": "Referenced at src/crew.ts:116, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "INTERNAL_API_TOKEN",
+          "details": "Hardcoded fallback default detected at fixtures/aws-sam-service/src/handler.ts:9 via process.env.dot (redacted length 15)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "INTERNAL_API_TOKEN",
+          "details": "Referenced at fixtures/aws-sam-service/src/handler.ts:9, fixtures/aws-sam-service/template.yaml:21, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "JWT_SECRET",
+          "details": "Hardcoded fallback default detected at fixtures/python-api/app.py:6 via os.getenv (redacted length 14)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "JWT_SECRET",
+          "details": "Referenced at fixtures/python-api/app.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "OMEGA_ALLOW_SCAFFOLD_TOOLS",
+          "details": "Referenced at scripts/check-scaffold.ts:18, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "OMEGA_GOOGLE_MODEL",
+          "details": "Referenced at src/crew.ts:120, src/crew.ts:133, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "QUEUE_BROKER_URL",
+          "details": "Referenced at fixtures/node-worker/docker-compose.yml:5, fixtures/node-worker/src/index.ts:10, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "SLACK_ALERT_WEBHOOK",
+          "details": "Referenced at fixtures/node-worker/src/index.ts:14, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "SONAR_PROJECT_KEY",
+          "details": "Referenced at src/sonar-check.ts:96, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "SONAR_TOKEN",
+          "details": "Referenced at src/sonar-check.ts:102, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "STRIPE_WEBHOOK_SECRET",
+          "details": "Referenced at fixtures/python-api/app.py:7, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "TAX_PROVIDER_KEY",
+          "details": "Hardcoded fallback default detected at fixtures/aws-sam-service/src/billing.py:6 via os.getenv (redacted length 12)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "TAX_PROVIDER_KEY",
+          "details": "Referenced at fixtures/aws-sam-service/src/billing.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "VITE_METRICS_TOKEN",
+          "details": "Hardcoded fallback default detected at fixtures/node-worker/src/index.ts:13 via import.meta.env (redacted length 17)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "VITE_METRICS_TOKEN",
+          "details": "Referenced at fixtures/node-worker/src/index.ts:13, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "WORKER_API_KEY",
+          "details": "Hardcoded fallback default detected at fixtures/node-worker/src/index.ts:11 via process.env.bracket (redacted length 17)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "WORKER_API_KEY",
+          "details": "Referenced at fixtures/node-worker/src/index.ts:11, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "AWS_REGION",
+          "details": "Referenced at fixtures/node-worker/docker-compose.yml:7, fixtures/node-worker/src/queue.ts:2, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "DB_POOL_SIZE",
+          "details": "Referenced at fixtures/python-api/db.py:7, fixtures/python-api/docker-compose.yml:10, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "DEPLOY_STAGE",
+          "details": "Referenced at fixtures/aws-sam-service/template.yaml:12, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "EVENT_BUS_NAME",
+          "details": "Referenced at fixtures/aws-sam-service/src/handler.ts:8, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "LOG_LEVEL",
+          "details": "Referenced at fixtures/node-worker/docker-compose.yml:8, fixtures/node-worker/src/queue.ts:3, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "orphaned",
+          "varName": "OMEGA_MODEL_API_KEY",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "ORDERS_TABLE",
+          "details": "Referenced at fixtures/aws-sam-service/src/handler.ts:7, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "PORT",
+          "details": "Referenced at fixtures/python-api/app.py:5, fixtures/python-api/docker-compose.yml:7, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "REDIS_HOST",
+          "details": "Hardcoded fallback default detected at fixtures/python-api/app.py:8 via os.environ.get (redacted length 9)."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "REDIS_HOST",
+          "details": "Hardcoded fallback default detected at fixtures/python-api/docker-compose.yml:9 via yaml-interpolation (redacted length 9)."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "REDIS_HOST",
+          "details": "Referenced at fixtures/python-api/app.py:8, fixtures/python-api/docker-compose.yml:9, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "TIRION_BIN",
+          "details": "Hardcoded fallback default detected at src/tirion-worker.ts:330 via process.env.dot (redacted length 6)."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "TIRION_BIN",
+          "details": "Referenced at src/tirion-worker.ts:330, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "WORKER_CONCURRENCY",
+          "details": "Referenced at fixtures/node-worker/docker-compose.yml:6, fixtures/node-worker/src/index.ts:12, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_MODEL_BASE_URL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_EXEC_APPROVAL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_EXEC_SOURCE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_LIST_APPROVAL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_LIST_SOURCE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_READ_APPROVAL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_READ_SOURCE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_WRITE_APPROVAL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_WRITE_SOURCE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        }
+      ],
+      "sonarStatus": "UNAVAILABLE",
+      "sonarReport": {
+        "status": "UNAVAILABLE",
+        "openIssues": null,
+        "projectKey": null,
+        "checkedAt": "2026-12-23T07:06:19.025Z",
+        "reason": "SONAR_PROJECT_KEY is not configured"
+      },
+      "fixApplied": true,
+      "fixArtifacts": [
+        "runs/fixes/env-drift-auditor/.env.example.proposed",
+        "runs/fixes/env-drift-auditor/remediation-patch.md"
+      ],
+      "agentSummary": "Reporter verdict for env-drift-auditor: total=49 (high=26, medium=14, low=9; undocumented=30, orphaned=10, risky-fallback=9), sonar=UNAVAILABLE, fixerMode=deterministic-fallback, fixApplied=true.",
+      "timestamp": "2026-12-23T07:06:22.119Z"
+    }
+  ],
+  "stepArtifacts": {
+    "cycle-1:aws-sam-service": {
+      "scanResult": {
+        "rootDir": "/Users/daniyaljavedkhan/env-drift-auditor/fixtures/aws-sam-service",
+        "scannedFiles": [
+          "src/billing.py",
+          "src/handler.ts",
+          "template.yaml"
+        ],
+        "references": [
+          {
+            "name": "BILLING_QUEUE_URL",
+            "file": "src/billing.py",
+            "line": 5,
+            "pattern": "os.environ.bracket",
+            "hasFallback": false
+          },
+          {
+            "name": "TAX_PROVIDER_KEY",
+            "file": "src/billing.py",
+            "line": 6,
+            "pattern": "os.getenv",
+            "hasFallback": true,
+            "fallbackValue": "test-tax-key"
+          },
+          {
+            "name": "ORDERS_TABLE",
+            "file": "src/handler.ts",
+            "line": 7,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "EVENT_BUS_NAME",
+            "file": "src/handler.ts",
+            "line": 8,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "INTERNAL_API_TOKEN",
+            "file": "src/handler.ts",
+            "line": 9,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": "sam-local-token"
+          },
+          {
+            "name": "AUDIT_SIGNING_KEY",
+            "file": "src/handler.ts",
+            "line": 10,
+            "pattern": "process.env.bracket",
+            "hasFallback": false
+          },
+          {
+            "name": "DEPLOY_STAGE",
+            "file": "template.yaml",
+            "line": 12,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "dev"
+          },
+          {
+            "name": "INTERNAL_API_TOKEN",
+            "file": "template.yaml",
+            "line": 21,
+            "pattern": "yaml-interpolation",
+            "hasFallback": false
+          }
+        ]
+      },
+      "findings": [
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "AUDIT_SIGNING_KEY",
+          "details": "Referenced at src/handler.ts:10, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "INTERNAL_API_TOKEN",
+          "details": "Hardcoded fallback default detected at src/handler.ts:9 via process.env.dot (redacted length 15)."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "TAX_PROVIDER_KEY",
+          "details": "Hardcoded fallback default detected at src/billing.py:6 via os.getenv (redacted length 12)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "TAX_PROVIDER_KEY",
+          "details": "Referenced at src/billing.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "orphaned",
+          "varName": "LEGACY_STRIPE_KEY",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "DEPRECATED_INVOICE_BUCKET",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "undocumented",
+          "varName": "INTERNAL_API_TOKEN",
+          "details": "Referenced at src/handler.ts:9, template.yaml:21 and listed in template.yaml, but missing from .env.example."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OLD_SNS_TOPIC_ARN",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        }
+      ],
+      "sonarReport": {
+        "status": "UNAVAILABLE",
+        "openIssues": null,
+        "projectKey": null,
+        "checkedAt": "2026-12-23T07:05:33.955Z",
+        "reason": "SONAR_PROJECT_KEY is not configured"
+      }
+    },
+    "cycle-1:node-worker": {
+      "scanResult": {
+        "rootDir": "/Users/daniyaljavedkhan/env-drift-auditor/fixtures/node-worker",
+        "scannedFiles": [
+          "docker-compose.yml",
+          "src/index.ts",
+          "src/queue.ts"
+        ],
+        "references": [
+          {
+            "name": "QUEUE_BROKER_URL",
+            "file": "docker-compose.yml",
+            "line": 5,
+            "pattern": "yaml-interpolation",
+            "hasFallback": false
+          },
+          {
+            "name": "WORKER_CONCURRENCY",
+            "file": "docker-compose.yml",
+            "line": 6,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "4"
+          },
+          {
+            "name": "AWS_REGION",
+            "file": "docker-compose.yml",
+            "line": 7,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "us-east-1"
+          },
+          {
+            "name": "LOG_LEVEL",
+            "file": "docker-compose.yml",
+            "line": 8,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "info"
+          },
+          {
+            "name": "QUEUE_BROKER_URL",
+            "file": "src/index.ts",
+            "line": 10,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "WORKER_API_KEY",
+            "file": "src/index.ts",
+            "line": 11,
+            "pattern": "process.env.bracket",
+            "hasFallback": true,
+            "fallbackValue": "local-dev-api-key"
+          },
+          {
+            "name": "WORKER_CONCURRENCY",
+            "file": "src/index.ts",
+            "line": 12,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": "4"
+          },
+          {
+            "name": "VITE_METRICS_TOKEN",
+            "file": "src/index.ts",
+            "line": 13,
+            "pattern": "import.meta.env",
+            "hasFallback": true,
+            "fallbackValue": "dev-metrics-token"
+          },
+          {
+            "name": "SLACK_ALERT_WEBHOOK",
+            "file": "src/index.ts",
+            "line": 14,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "AWS_REGION",
+            "file": "src/queue.ts",
+            "line": 2,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": "us-east-1"
+          },
+          {
+            "name": "LOG_LEVEL",
+            "file": "src/queue.ts",
+            "line": 3,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": "info"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "SLACK_ALERT_WEBHOOK",
+          "details": "Referenced at src/index.ts:14, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "VITE_METRICS_TOKEN",
+          "details": "Hardcoded fallback default detected at src/index.ts:13 via import.meta.env (redacted length 17)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "VITE_METRICS_TOKEN",
+          "details": "Referenced at src/index.ts:13, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "WORKER_API_KEY",
+          "details": "Hardcoded fallback default detected at src/index.ts:11 via process.env.bracket (redacted length 17)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "WORKER_API_KEY",
+          "details": "Referenced at src/index.ts:11, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "orphaned",
+          "varName": "OLD_SIGNING_TOKEN",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "LEGACY_BATCH_SIZE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "LEGACY_SQS_ENDPOINT",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        }
+      ],
+      "sonarReport": {
+        "status": "UNAVAILABLE",
+        "openIssues": null,
+        "projectKey": null,
+        "checkedAt": "2026-12-23T07:05:43.165Z",
+        "reason": "SONAR_PROJECT_KEY is not configured"
+      }
+    },
+    "cycle-1:python-api": {
+      "scanResult": {
+        "rootDir": "/Users/daniyaljavedkhan/env-drift-auditor/fixtures/python-api",
+        "scannedFiles": [
+          "app.py",
+          "db.py",
+          "docker-compose.yml"
+        ],
+        "references": [
+          {
+            "name": "PORT",
+            "file": "app.py",
+            "line": 5,
+            "pattern": "os.getenv",
+            "hasFallback": true,
+            "fallbackValue": "8000"
+          },
+          {
+            "name": "JWT_SECRET",
+            "file": "app.py",
+            "line": 6,
+            "pattern": "os.getenv",
+            "hasFallback": true,
+            "fallbackValue": "dev-jwt-secret"
+          },
+          {
+            "name": "STRIPE_WEBHOOK_SECRET",
+            "file": "app.py",
+            "line": 7,
+            "pattern": "os.environ.get",
+            "hasFallback": false
+          },
+          {
+            "name": "REDIS_HOST",
+            "file": "app.py",
+            "line": 8,
+            "pattern": "os.environ.get",
+            "hasFallback": true,
+            "fallbackValue": "localhost"
+          },
+          {
+            "name": "DATABASE_URL",
+            "file": "db.py",
+            "line": 5,
+            "pattern": "os.environ.bracket",
+            "hasFallback": false
+          },
+          {
+            "name": "DB_PASS",
+            "file": "db.py",
+            "line": 6,
+            "pattern": "os.getenv",
+            "hasFallback": true,
+            "fallbackValue": "admin123"
+          },
+          {
+            "name": "DB_POOL_SIZE",
+            "file": "db.py",
+            "line": 7,
+            "pattern": "os.environ.get",
+            "hasFallback": true,
+            "fallbackValue": "10"
+          },
+          {
+            "name": "PORT",
+            "file": "docker-compose.yml",
+            "line": 7,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "8000"
+          },
+          {
+            "name": "DATABASE_URL",
+            "file": "docker-compose.yml",
+            "line": 8,
+            "pattern": "yaml-interpolation",
+            "hasFallback": false
+          },
+          {
+            "name": "REDIS_HOST",
+            "file": "docker-compose.yml",
+            "line": 9,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "localhost"
+          },
+          {
+            "name": "DB_POOL_SIZE",
+            "file": "docker-compose.yml",
+            "line": 10,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "10"
+          }
+        ]
+      },
+      "findings": [
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "DB_PASS",
+          "details": "Hardcoded fallback default detected at db.py:6 via os.getenv (redacted length 8)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "DB_PASS",
+          "details": "Referenced at db.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "JWT_SECRET",
+          "details": "Hardcoded fallback default detected at app.py:6 via os.getenv (redacted length 14)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "JWT_SECRET",
+          "details": "Referenced at app.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "STRIPE_WEBHOOK_SECRET",
+          "details": "Referenced at app.py:7, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "orphaned",
+          "varName": "OLD_WEBHOOK_SECRET",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "REDIS_HOST",
+          "details": "Hardcoded fallback default detected at app.py:8 via os.environ.get (redacted length 9)."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "REDIS_HOST",
+          "details": "Hardcoded fallback default detected at docker-compose.yml:9 via yaml-interpolation (redacted length 9)."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "DEPRECATED_CACHE_TTL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "LEGACY_REDIS_URL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        }
+      ],
+      "sonarReport": {
+        "status": "UNAVAILABLE",
+        "openIssues": null,
+        "projectKey": null,
+        "checkedAt": "2026-12-23T07:06:09.814Z",
+        "reason": "SONAR_PROJECT_KEY is not configured"
+      }
+    },
+    "cycle-1:env-drift-auditor": {
+      "scanResult": {
+        "rootDir": "/Users/daniyaljavedkhan/env-drift-auditor",
+        "scannedFiles": [
+          "fixtures/aws-sam-service/src/billing.py",
+          "fixtures/aws-sam-service/src/handler.ts",
+          "fixtures/aws-sam-service/template.yaml",
+          "fixtures/node-worker/docker-compose.yml",
+          "fixtures/node-worker/src/index.ts",
+          "fixtures/node-worker/src/queue.ts",
+          "fixtures/python-api/app.py",
+          "fixtures/python-api/db.py",
+          "fixtures/python-api/docker-compose.yml",
+          "quickstart.ts",
+          "scripts/check-scaffold.ts",
+          "skills.ts",
+          "src/checkpoint.ts",
+          "src/crew.ts",
+          "src/crosscheck.ts",
+          "src/night-shift.ts",
+          "src/scan-fixtures.ts",
+          "src/scanner.ts",
+          "src/sonar-check.ts",
+          "src/tirion-worker.ts",
+          "src/types.ts",
+          "tools.ts"
+        ],
+        "references": [
+          {
+            "name": "BILLING_QUEUE_URL",
+            "file": "fixtures/aws-sam-service/src/billing.py",
+            "line": 5,
+            "pattern": "os.environ.bracket",
+            "hasFallback": false
+          },
+          {
+            "name": "TAX_PROVIDER_KEY",
+            "file": "fixtures/aws-sam-service/src/billing.py",
+            "line": 6,
+            "pattern": "os.getenv",
+            "hasFallback": true,
+            "fallbackValue": "test-tax-key"
+          },
+          {
+            "name": "ORDERS_TABLE",
+            "file": "fixtures/aws-sam-service/src/handler.ts",
+            "line": 7,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "EVENT_BUS_NAME",
+            "file": "fixtures/aws-sam-service/src/handler.ts",
+            "line": 8,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "INTERNAL_API_TOKEN",
+            "file": "fixtures/aws-sam-service/src/handler.ts",
+            "line": 9,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": "sam-local-token"
+          },
+          {
+            "name": "AUDIT_SIGNING_KEY",
+            "file": "fixtures/aws-sam-service/src/handler.ts",
+            "line": 10,
+            "pattern": "process.env.bracket",
+            "hasFallback": false
+          },
+          {
+            "name": "DEPLOY_STAGE",
+            "file": "fixtures/aws-sam-service/template.yaml",
+            "line": 12,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "dev"
+          },
+          {
+            "name": "INTERNAL_API_TOKEN",
+            "file": "fixtures/aws-sam-service/template.yaml",
+            "line": 21,
+            "pattern": "yaml-interpolation",
+            "hasFallback": false
+          },
+          {
+            "name": "QUEUE_BROKER_URL",
+            "file": "fixtures/node-worker/docker-compose.yml",
+            "line": 5,
+            "pattern": "yaml-interpolation",
+            "hasFallback": false
+          },
+          {
+            "name": "WORKER_CONCURRENCY",
+            "file": "fixtures/node-worker/docker-compose.yml",
+            "line": 6,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "4"
+          },
+          {
+            "name": "AWS_REGION",
+            "file": "fixtures/node-worker/docker-compose.yml",
+            "line": 7,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "us-east-1"
+          },
+          {
+            "name": "LOG_LEVEL",
+            "file": "fixtures/node-worker/docker-compose.yml",
+            "line": 8,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "info"
+          },
+          {
+            "name": "QUEUE_BROKER_URL",
+            "file": "fixtures/node-worker/src/index.ts",
+            "line": 10,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "WORKER_API_KEY",
+            "file": "fixtures/node-worker/src/index.ts",
+            "line": 11,
+            "pattern": "process.env.bracket",
+            "hasFallback": true,
+            "fallbackValue": "local-dev-api-key"
+          },
+          {
+            "name": "WORKER_CONCURRENCY",
+            "file": "fixtures/node-worker/src/index.ts",
+            "line": 12,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": "4"
+          },
+          {
+            "name": "VITE_METRICS_TOKEN",
+            "file": "fixtures/node-worker/src/index.ts",
+            "line": 13,
+            "pattern": "import.meta.env",
+            "hasFallback": true,
+            "fallbackValue": "dev-metrics-token"
+          },
+          {
+            "name": "SLACK_ALERT_WEBHOOK",
+            "file": "fixtures/node-worker/src/index.ts",
+            "line": 14,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "AWS_REGION",
+            "file": "fixtures/node-worker/src/queue.ts",
+            "line": 2,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": "us-east-1"
+          },
+          {
+            "name": "LOG_LEVEL",
+            "file": "fixtures/node-worker/src/queue.ts",
+            "line": 3,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": "info"
+          },
+          {
+            "name": "PORT",
+            "file": "fixtures/python-api/app.py",
+            "line": 5,
+            "pattern": "os.getenv",
+            "hasFallback": true,
+            "fallbackValue": "8000"
+          },
+          {
+            "name": "JWT_SECRET",
+            "file": "fixtures/python-api/app.py",
+            "line": 6,
+            "pattern": "os.getenv",
+            "hasFallback": true,
+            "fallbackValue": "dev-jwt-secret"
+          },
+          {
+            "name": "STRIPE_WEBHOOK_SECRET",
+            "file": "fixtures/python-api/app.py",
+            "line": 7,
+            "pattern": "os.environ.get",
+            "hasFallback": false
+          },
+          {
+            "name": "REDIS_HOST",
+            "file": "fixtures/python-api/app.py",
+            "line": 8,
+            "pattern": "os.environ.get",
+            "hasFallback": true,
+            "fallbackValue": "localhost"
+          },
+          {
+            "name": "DATABASE_URL",
+            "file": "fixtures/python-api/db.py",
+            "line": 5,
+            "pattern": "os.environ.bracket",
+            "hasFallback": false
+          },
+          {
+            "name": "DB_PASS",
+            "file": "fixtures/python-api/db.py",
+            "line": 6,
+            "pattern": "os.getenv",
+            "hasFallback": true,
+            "fallbackValue": "admin123"
+          },
+          {
+            "name": "DB_POOL_SIZE",
+            "file": "fixtures/python-api/db.py",
+            "line": 7,
+            "pattern": "os.environ.get",
+            "hasFallback": true,
+            "fallbackValue": "10"
+          },
+          {
+            "name": "PORT",
+            "file": "fixtures/python-api/docker-compose.yml",
+            "line": 7,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "8000"
+          },
+          {
+            "name": "DATABASE_URL",
+            "file": "fixtures/python-api/docker-compose.yml",
+            "line": 8,
+            "pattern": "yaml-interpolation",
+            "hasFallback": false
+          },
+          {
+            "name": "REDIS_HOST",
+            "file": "fixtures/python-api/docker-compose.yml",
+            "line": 9,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "localhost"
+          },
+          {
+            "name": "DB_POOL_SIZE",
+            "file": "fixtures/python-api/docker-compose.yml",
+            "line": 10,
+            "pattern": "yaml-interpolation",
+            "hasFallback": true,
+            "fallbackValue": "10"
+          },
+          {
+            "name": "OMEGA_ALLOW_SCAFFOLD_TOOLS",
+            "file": "scripts/check-scaffold.ts",
+            "line": 18,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          },
+          {
+            "name": "GEMINI_API_KEY",
+            "file": "src/crew.ts",
+            "line": 116,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          },
+          {
+            "name": "GOOGLE_API_KEY",
+            "file": "src/crew.ts",
+            "line": 116,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "OMEGA_GOOGLE_MODEL",
+            "file": "src/crew.ts",
+            "line": 120,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          },
+          {
+            "name": "OMEGA_MODEL",
+            "file": "src/crew.ts",
+            "line": 120,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          },
+          {
+            "name": "OMEGA_GOOGLE_MODEL",
+            "file": "src/crew.ts",
+            "line": 133,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          },
+          {
+            "name": "dot",
+            "file": "src/scanner.ts",
+            "line": 126,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          },
+          {
+            "name": "bracket",
+            "file": "src/scanner.ts",
+            "line": 133,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          },
+          {
+            "name": "SONAR_PROJECT_KEY",
+            "file": "src/sonar-check.ts",
+            "line": 96,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": ""
+          },
+          {
+            "name": "SONAR_TOKEN",
+            "file": "src/sonar-check.ts",
+            "line": 102,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          },
+          {
+            "name": "TIRION_BIN",
+            "file": "src/tirion-worker.ts",
+            "line": 330,
+            "pattern": "process.env.dot",
+            "hasFallback": true,
+            "fallbackValue": "tirion"
+          },
+          {
+            "name": "dot",
+            "file": "src/types.ts",
+            "line": 2,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          },
+          {
+            "name": "bracket",
+            "file": "src/types.ts",
+            "line": 3,
+            "pattern": "process.env.dot",
+            "hasFallback": false
+          }
+        ]
+      },
+      "findings": [
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "AUDIT_SIGNING_KEY",
+          "details": "Referenced at fixtures/aws-sam-service/src/handler.ts:10, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "BILLING_QUEUE_URL",
+          "details": "Referenced at fixtures/aws-sam-service/src/billing.py:5, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "bracket",
+          "details": "Referenced at src/scanner.ts:133, src/types.ts:3, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "DATABASE_URL",
+          "details": "Referenced at fixtures/python-api/db.py:5, fixtures/python-api/docker-compose.yml:8, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "DB_PASS",
+          "details": "Hardcoded fallback default detected at fixtures/python-api/db.py:6 via os.getenv (redacted length 8)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "DB_PASS",
+          "details": "Referenced at fixtures/python-api/db.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "dot",
+          "details": "Referenced at src/scanner.ts:126, src/types.ts:2, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "GEMINI_API_KEY",
+          "details": "Referenced at src/crew.ts:116, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "GOOGLE_API_KEY",
+          "details": "Referenced at src/crew.ts:116, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "INTERNAL_API_TOKEN",
+          "details": "Hardcoded fallback default detected at fixtures/aws-sam-service/src/handler.ts:9 via process.env.dot (redacted length 15)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "INTERNAL_API_TOKEN",
+          "details": "Referenced at fixtures/aws-sam-service/src/handler.ts:9, fixtures/aws-sam-service/template.yaml:21, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "JWT_SECRET",
+          "details": "Hardcoded fallback default detected at fixtures/python-api/app.py:6 via os.getenv (redacted length 14)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "JWT_SECRET",
+          "details": "Referenced at fixtures/python-api/app.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "OMEGA_ALLOW_SCAFFOLD_TOOLS",
+          "details": "Referenced at scripts/check-scaffold.ts:18, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "OMEGA_GOOGLE_MODEL",
+          "details": "Referenced at src/crew.ts:120, src/crew.ts:133, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "QUEUE_BROKER_URL",
+          "details": "Referenced at fixtures/node-worker/docker-compose.yml:5, fixtures/node-worker/src/index.ts:10, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "SLACK_ALERT_WEBHOOK",
+          "details": "Referenced at fixtures/node-worker/src/index.ts:14, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "SONAR_PROJECT_KEY",
+          "details": "Referenced at src/sonar-check.ts:96, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "SONAR_TOKEN",
+          "details": "Referenced at src/sonar-check.ts:102, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "STRIPE_WEBHOOK_SECRET",
+          "details": "Referenced at fixtures/python-api/app.py:7, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "TAX_PROVIDER_KEY",
+          "details": "Hardcoded fallback default detected at fixtures/aws-sam-service/src/billing.py:6 via os.getenv (redacted length 12)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "TAX_PROVIDER_KEY",
+          "details": "Referenced at fixtures/aws-sam-service/src/billing.py:6, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "VITE_METRICS_TOKEN",
+          "details": "Hardcoded fallback default detected at fixtures/node-worker/src/index.ts:13 via import.meta.env (redacted length 17)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "VITE_METRICS_TOKEN",
+          "details": "Referenced at fixtures/node-worker/src/index.ts:13, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "high",
+          "type": "risky-fallback",
+          "varName": "WORKER_API_KEY",
+          "details": "Hardcoded fallback default detected at fixtures/node-worker/src/index.ts:11 via process.env.bracket (redacted length 17)."
+        },
+        {
+          "severity": "high",
+          "type": "undocumented",
+          "varName": "WORKER_API_KEY",
+          "details": "Referenced at fixtures/node-worker/src/index.ts:11, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "AWS_REGION",
+          "details": "Referenced at fixtures/node-worker/docker-compose.yml:7, fixtures/node-worker/src/queue.ts:2, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "DB_POOL_SIZE",
+          "details": "Referenced at fixtures/python-api/db.py:7, fixtures/python-api/docker-compose.yml:10, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "DEPLOY_STAGE",
+          "details": "Referenced at fixtures/aws-sam-service/template.yaml:12, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "EVENT_BUS_NAME",
+          "details": "Referenced at fixtures/aws-sam-service/src/handler.ts:8, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "LOG_LEVEL",
+          "details": "Referenced at fixtures/node-worker/docker-compose.yml:8, fixtures/node-worker/src/queue.ts:3, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "orphaned",
+          "varName": "OMEGA_MODEL_API_KEY",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "ORDERS_TABLE",
+          "details": "Referenced at fixtures/aws-sam-service/src/handler.ts:7, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "PORT",
+          "details": "Referenced at fixtures/python-api/app.py:5, fixtures/python-api/docker-compose.yml:7, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "REDIS_HOST",
+          "details": "Hardcoded fallback default detected at fixtures/python-api/app.py:8 via os.environ.get (redacted length 9)."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "REDIS_HOST",
+          "details": "Hardcoded fallback default detected at fixtures/python-api/docker-compose.yml:9 via yaml-interpolation (redacted length 9)."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "REDIS_HOST",
+          "details": "Referenced at fixtures/python-api/app.py:8, fixtures/python-api/docker-compose.yml:9, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "risky-fallback",
+          "varName": "TIRION_BIN",
+          "details": "Hardcoded fallback default detected at src/tirion-worker.ts:330 via process.env.dot (redacted length 6)."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "TIRION_BIN",
+          "details": "Referenced at src/tirion-worker.ts:330, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "medium",
+          "type": "undocumented",
+          "varName": "WORKER_CONCURRENCY",
+          "details": "Referenced at fixtures/node-worker/docker-compose.yml:6, fixtures/node-worker/src/index.ts:12, but missing from .env.example and documentation."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_MODEL_BASE_URL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_EXEC_APPROVAL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_EXEC_SOURCE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_LIST_APPROVAL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_LIST_SOURCE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_READ_APPROVAL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_READ_SOURCE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_WRITE_APPROVAL",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        },
+        {
+          "severity": "low",
+          "type": "orphaned",
+          "varName": "OMEGA_TOOL_TERMINAL_WRITE_SOURCE",
+          "details": "Declared in .env.example, but never referenced in scanned source or YAML files."
+        }
+      ],
+      "sonarReport": {
+        "status": "UNAVAILABLE",
+        "openIssues": null,
+        "projectKey": null,
+        "checkedAt": "2026-12-23T07:06:19.025Z",
+        "reason": "SONAR_PROJECT_KEY is not configured"
+      }
+    }
+  }
+}

@@ -9,6 +9,10 @@
     "workflow": "omega workflow run omega.workflow.json --input \"hello\" --json",
     "framework": "omega framework check .omega/framework/env-drift-auditor/omega.framework.json --json",
     "check:scaffold": "tsx scripts/check-scaffold.ts",
+    "test:scan": "tsx src/scan-fixtures.ts",
+    "night-shift": "tsx src/night-shift.ts --hours 6",
+    "night-shift:demo": "tsx src/night-shift.ts --demo",
+    "report": "tsx src/morning-report.ts",
     "prepack": "npm run check:scaffold"
   },
   "dependencies": {

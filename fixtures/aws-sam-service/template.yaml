@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Sample AWS SAM service fixture for env-drift-auditor
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Environment:
+      Variables:
+        ORDERS_TABLE: !Ref OrdersTable
+        EVENT_BUS_NAME: !Ref OrdersBus
+        DEPLOY_STAGE: ${DEPLOY_STAGE:-dev}
+
+Resources:
+  OrdersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/handler.handler
+      Environment:
+        Variables:
+          INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN}
+          BILLING_QUEUE_URL: !Ref BillingQueue
